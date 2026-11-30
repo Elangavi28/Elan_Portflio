@@ -1,0 +1,111 @@
+---
+title: "AI Shopping Concierge — Multi-Agent E-commerce Assistant"
+subtitle: "Hierarchical CrewAI Crew Guarded by 17 FastMCP Validated Tools"
+slug: "ai-shopping-concierge"
+date: "2026-11-01"
+stack: ["Python", "CrewAI", "FastAPI", "MCP", "PostgreSQL", "Groq", "Streamlit"]
+repoUrl: "https://github.com/Elangavi28/Ecommerce_AI_Agent"
+liveUrl: "https://elangavi28.github.io/Ecommerce_AI_Agent/"
+image: "/images/projects/ai-shopping-concierge.png"
+---
+
+<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+  <StatCard label="Agent Specialization" value="5 Specialists" sub="1 Hierarchical Manager" />
+  <StatCard label="Tool Protocol" value="17 FastMCP Tools" sub="Schema-Validated Actions" />
+  <StatCard label="Model Routing" value="Dual Groq Strategy" sub="Fast Router + Accurate Tools" />
+</div>
+
+## The Problem
+
+E-commerce chatbots built on naive LLM completions are notorious for catastrophic business failures:
+
+1. **Price & Inventory Hallucination**: Generative models hallucinate non-existent discount codes, quote fabricated product prices, or promise stock that has been depleted.
+2. **State Corruption**: Uncontrolled agent actions can overwrite cart quantities, add conflicting SKUs, or double-charge checkouts without transactional locking.
+3. **Latency & Cost Inefficiency**: Routing every mundane question (e.g., "Where is my order?") through an expensive, heavy reasoning model causes high latency and ballooning API bills.
+
+<Callout type="warning" title="E-Commerce Risk">
+An unconstrained LLM with generic database write access could easily execute invalid state changes or confirm sales below inventory cost.
+</Callout>
+
+---
+
+## The Solution
+
+**AI Shopping Concierge** solves these failure modes by enforcing **strict protocol boundaries** via the **Model Context Protocol (MCP)** and a **hierarchical CrewAI crew**:
+
+- **Manager Agent**: Evaluates user intent and routes conversational context to one of 5 dedicated specialist agents.
+- **5 Specialist Agents**: Search Agent, Recommendation Agent, Cart Manager, Checkout Agent, and Customer Support Agent.
+- **17 Validated FastMCP Tools**: Specialists are prohibited from writing raw SQL or generating state. They interact with products and carts solely through 17 strictly typed MCP tools.
+
+<DemoMedia
+  type="screenshot"
+  src="/images/projects/ai-shopping-concierge.png"
+  alt="AI Shopping Concierge Interface"
+  caption="Streamlit client showing multi-agent shopping conversation, live product card rendering, and authenticated cart state."
+/>
+
+---
+
+## Architecture Diagram
+
+<Mermaid
+  caption="Hierarchical CrewAI + FastMCP Tool Architecture"
+  chart={`flowchart TD
+    User["End User / Streamlit Client"] --> API["FastAPI Gateway (JWT Auth & Rate Limiting)"]
+    API --> Mgr["CrewAI Manager Routing Agent (Groq Fast Model)"]
+    
+    subgraph Specialists["5 Dedicated CrewAI Specialist Agents"]
+      Mgr --> S1["Product Search Agent"]
+      Mgr --> S2["Recommendation Specialist"]
+      Mgr --> S3["Cart Manager Agent"]
+      Mgr --> S4["Transactional Checkout Agent"]
+      Mgr --> S5["Customer Support Specialist"]
+    end
+    
+    subgraph MCPServer["FastMCP Tool Server (17 Validated Tools)"]
+      S1 --> T1["search_catalog() / filter_category()"]
+      S2 --> T2["get_similar_skus() / get_trending()"]
+      S3 --> T3["add_to_cart() / validate_cart_quantity()"]
+      S4 --> T4["reserve_stock() / process_payment_intent()"]
+      S5 --> T5["lookup_order_status() / policy_faq()"]
+    end
+    
+    MCPServer --> DB[("PostgreSQL Database (ACID Transactions & Row Locks)")]`}
+/>
+
+---
+
+## Technical Deep-Dive
+
+### 1. 17 Validated FastMCP Tools
+To guarantee that the AI cannot invent items or modify prices:
+- Tool parameters are validated against strict Pydantic schemas.
+- Prices and discounts are queried directly from the verified database records at tool execution time, never trusted from the conversation context.
+- Cart mutations are strictly atomic.
+
+### 2. ACID-Compliant Transactional Checkout
+When a user initiates checkout, the `Transactional Checkout Agent` locks the target inventory rows in PostgreSQL using `SELECT FOR UPDATE`. If stock is depleted between cart addition and checkout, the transaction aborts safely, preventing overselling.
+
+### 3. Dual-Model Routing Strategy on Groq
+To balance speed, accuracy, and operational cost:
+- **Routing Phase**: Uses a lightweight, lightning-fast Groq model (`llama-3.1-8b-instant`) to classify intent and select the appropriate specialist agent in under 200ms.
+- **Execution Phase**: Specialist agents use a larger reasoning model (`llama-3.3-70b-versatile`) equipped with rigorous tool calling to guarantee parameter compliance.
+
+---
+
+## Interactive Demo
+
+<DemoMedia
+  type="video"
+  src="/videos/ai_shopping.mp4"
+  alt="AI Shopping Concierge Multi-Agent Flow"
+  caption="Demo of user authentication, product recommendation, atomic cart addition, coupon validation, and multi-agent handover."
+/>
+
+---
+
+## Results & Impact
+
+- **Zero Fabricated Pricing**: Impossible for agents to charge anything other than validated catalog prices.
+- **Robust Multi-Agent Handover**: Specialists isolate their domain knowledge and prompt context, preventing prompt leakage.
+- **Sub-Second Response Latency**: Enabled by Groq LPU inference combined with targeted tool execution.
