@@ -36,6 +36,8 @@ export async function POST(req: NextRequest) {
       reply = "Elangavi built two production-grade AI systems:\n\n1. **MatchAgent AI**: A 12-node LangGraph local RAG screening platform scoring candidates with line-level CV citations and mandatory-skill penalty gates, running 100% locally on Ollama (Qwen2.5-7B).\n\n2. **AI Shopping Concierge**: A hierarchical CrewAI crew routing to 5 specialist agents through 17 validated FastMCP tools, preventing price hallucination and managing ACID checkouts in PostgreSQL.";
     } else if (query.includes("rag") || query.includes("hallucinat")) {
       reply = "His RAG architecture emphasizes zero hallucination: Qwen3 embeddings in ChromaDB, exact line-level CV citation linking, and mandatory penalty gates that prevent unverified skill inflation.";
+    } else if (query.includes("email") || query.includes("mail") || query.includes("contact") || query.includes("phone") || query.includes("number") || query.includes("linkedin") || query.includes("github")) {
+      reply = "You can reach Elangavi Sendurpandi directly via:\n\n- **Email**: imelangavi28@gmail.com\n- **Phone**: +91 93444 68091\n- **LinkedIn**: https://www.linkedin.com/in/elangavisendurpandi/\n- **GitHub**: https://github.com/Elangavi28";
     } else if (query.includes("open to work") || query.includes("hire") || query.includes("job") || query.includes("role")) {
       reply = "Yes! Elangavi is actively interviewing and open to AI Developer and AI Engineer roles, based in Chennai, Tamil Nadu, with flexibility for relocation and remote work. Reach out at imelangavi28@gmail.com.";
     } else if (query.includes("intern") || query.includes("annular")) {
