@@ -17,29 +17,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14">
-        {/* Raw Animated Profile Image (Left Side) */}
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="shrink-0"
-        >
-          <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Image
-              src={siteConfig.profileImage || "/images/profile.png"}
-              alt={siteConfig.name}
-              width={280}
-              height={340}
-              priority
-              className="w-48 sm:w-60 md:w-72 h-auto object-contain drop-shadow-2xl"
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* Right Side: Headline & Actions */}
+        {/* Left Side: Headline & Actions */}
         <div className="text-center md:text-left space-y-6">
           {/* Main Headline */}
           <div className="space-y-4">
@@ -76,6 +54,28 @@ export function Hero() {
             </a>
           </div>
         </div>
+
+        {/* Raw Animated Profile Image (Right Side) */}
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="shrink-0"
+        >
+          <motion.div
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Image
+              src={siteConfig.profileImage || "/images/profile.jpg"}
+              alt={siteConfig.name}
+              width={280}
+              height={340}
+              priority
+              className="w-48 sm:w-60 md:w-72 h-auto object-contain drop-shadow-2xl"
+            />
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
