@@ -67,12 +67,12 @@ export function Hero() {
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
             <Image
-              src={siteConfig.profileImage || "/images/profile.jpg"}
+              src={siteConfig.profileImage || "/images/profile.png"}
               alt={siteConfig.name}
-              width={280}
-              height={340}
+              width={360}
+              height={420}
               priority
-              className="w-48 sm:w-60 md:w-72 h-auto object-contain drop-shadow-2xl"
+              className="w-56 sm:w-72 md:w-80 lg:w-96 h-auto object-contain drop-shadow-2xl"
             />
           </motion.div>
         </motion.div>
