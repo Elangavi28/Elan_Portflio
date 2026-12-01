@@ -65,7 +65,7 @@ export const siteConfig: SiteConfig = {
   name: "Elangavi Sendurpandi",
   title: "Elangavi Sendurpandi — AI Developer",
   role: "AI Developer — LLMs, RAG & Agents",
-  profileImage: "/images/profile.jpg",
+  profileImage: "/images/profile.png",
   tagline: "I build AI systems that are grounded, auditable and production-ready.",
   bio: "I'm an AI Developer who builds and ships LLM-powered applications, from RAG pipelines and multi-agent systems to production APIs. I care about AI you can trust: every answer cited, every action validated, every decision auditable. I recently completed a Python Developer internship at Annular Technologies, where I integrated LLMs into FastAPI and PostgreSQL services deployed on AWS. I'm based in Chennai and open to AI Developer and AI Engineer roles.",
   location: "Chennai, Tamil Nadu",
