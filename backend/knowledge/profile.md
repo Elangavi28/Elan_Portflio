@@ -45,7 +45,7 @@ Elangavi Sendurpandi is an AI Developer who builds and ships LLM-powered applica
 ## Professional Experience
 - **Role**: Python Developer Intern
 - **Company**: Annular Technologies, Chennai
-- **Period**: June 2026 – September 2026
+- **Period**: May 2026 – October 2026
 - **Key Responsibilities & Achievements**:
   - Built RESTful FastAPI endpoints connecting backend services to web applications.
   - Integrated LLMs into backend services to power AI-driven enterprise workflows.

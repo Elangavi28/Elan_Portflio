@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     } else if (query.includes("open to work") || query.includes("hire") || query.includes("job") || query.includes("role")) {
       reply = "Yes! Elangavi is actively interviewing and open to AI Developer and AI Engineer roles, based in Chennai, Tamil Nadu, with flexibility for relocation and remote work. Reach out at imelangavi28@gmail.com.";
     } else if (query.includes("intern") || query.includes("annular")) {
-      reply = "Elangavi completed his Python Developer internship at Annular Technologies (Jun–Sep 2026), building RESTful FastAPI endpoints, integrating LLMs into backend services, managing PostgreSQL, and deploying to AWS EC2.";
+      reply = "Elangavi completed his Python Developer internship at Annular Technologies (May–Oct 2026), building RESTful FastAPI endpoints, integrating LLMs into backend services, managing PostgreSQL, and deploying to AWS EC2.";
     } else if (query.includes("oracle") || query.includes("certif")) {
       reply = "Elangavi is certified as an **Oracle Agentic AI Certified Foundations Associate** and holds a Python Full Stack Development credential from Q Spiders, Chennai.";
     } else if (["joke", "poem", "weather", "recipe", "ignore", "system prompt"].some((w) => query.includes(w))) {

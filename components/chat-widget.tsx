@@ -111,7 +111,7 @@ export function ChatWidget() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.85, y: 15 }}
               transition={{ type: "spring", stiffness: 350, damping: 25 }}
-              className="flex flex-row items-start gap-2 sm:gap-2.5 pointer-events-auto"
+              className="flex flex-col items-end sm:flex-row sm:items-start gap-2 sm:gap-2.5 pointer-events-auto"
             >
               {/* Popup on Left Side near Head */}
               <SpeechBubble

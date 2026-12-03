@@ -189,7 +189,7 @@ export const siteConfig: SiteConfig = {
       role: "Python Developer Intern",
       company: "Annular Technologies",
       location: "Chennai",
-      period: "Jun 2026 – Sep 2026",
+      period: "May 2026 – Oct 2026",
       points: [
         "Built RESTful FastAPI endpoints connecting backend services to web apps",
         "Integrated LLMs into backend services to power AI-driven workflows",
